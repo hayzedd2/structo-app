@@ -2,39 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
-
-*{
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
+/* Square corners everywhere: no rounded elements in this UI. */
+* {
+  border-radius: 0 !important;
 }
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f6f4;
+  --foreground: #141414;
 }
-
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-} */
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-.light-shadow{
-  box-shadow: 0 0 0 1px color(display-p3 .0572 .0889 .1628/.1),0 2px 4px 0 color(display-p3 0 0 0/.06);
 }
 
-.bx-shadow{
-  box-shadow: inset 0px 1px 0px 0px hsla(0, 0%, 100%, 0.03),
-    inset 0px 0px 0px 1px hsla(0, 0%, 100%, 0.03),
-    0px 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 2px 0px rgba(0, 0, 0, 0.1),
-    0px 4px 4px 0px rgba(0, 0, 0, 0.1), 0px 8px 8px 0px rgba(0, 0, 0, 0.1);
+::selection {
+  background: #141414;
+  color: #ffffff;
 }
-.scrollable-textbox::-webkit-scrollbar {
-  display: none; 
+
+/* Square scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #ececea;
+}
+::-webkit-scrollbar-thumb {
+  background: #a3a3a0;
+  border: 2px solid #ececea;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+/* Square range thumbs */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #d6d6d2;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  background: #141414;
+  border: none;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  background: #141414;
+  border: none;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  background: #d6d6d2;
 }

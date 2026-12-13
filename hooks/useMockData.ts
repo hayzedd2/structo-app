@@ -8,9 +8,18 @@ type ErrorBody = {
   fields?: Array<{ name: string; reason: string }>;
 };
 
+export interface MockResult {
+  data: unknown;
+  seed: string | null;
+  language: string | null;
+  rootName: string | null;
+}
+
 export const useMockData = () => {
   return useMutation({
-    mutationFn: async (values: z.infer<typeof structSchema>) => {
+    mutationFn: async (
+      values: z.infer<typeof structSchema>,
+    ): Promise<MockResult> => {
       const response = await fetch("/api/send-mock", {
         method: "POST",
         headers: {
@@ -18,6 +27,7 @@ export const useMockData = () => {
         },
         body: JSON.stringify(values),
       });
+
       if (!response.ok) {
         let body: ErrorBody = {};
         try {
@@ -32,7 +42,13 @@ export const useMockData = () => {
           body.error ?? body.message ?? detail ?? "Something went wrong",
         );
       }
-      return response.json();
+
+      return {
+        data: await response.json(),
+        seed: response.headers.get("x-structo-seed"),
+        language: response.headers.get("x-structo-language"),
+        rootName: response.headers.get("x-structo-root"),
+      };
     },
   });
 };

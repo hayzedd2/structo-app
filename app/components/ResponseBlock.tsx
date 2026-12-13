@@ -1,176 +1,66 @@
 "use client";
+
 import React from "react";
-import CopyToClipBoard from "./CopyToClipBoard";
-import { AnimatePresence, motion } from "motion/react";
-import Empty from "./Empty";
-interface ResponseProps {
-  data: any;
+import type { MockResult } from "@/hooks/useMockData";
+
+interface ResponseBlockProps {
+  result?: MockResult;
+  isPending: boolean;
 }
-const ResponseBlock = ({ data }: ResponseProps) => {
-  const formattedJson = JSON.stringify(data, null, " ");
-  const [isExpanded, setIsExpanded] = React.useState(false);
-  const IconExpand = () => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="cursor-pointer"
-      onClick={() => setIsExpanded(true)}
-    >
-      <path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8" />
-      <path d="M3 16.2V21m0 0h4.8M3 21l6-6" />
-      <path d="M21 7.8V3m0 0h-4.8M21 3l-6 6" />
-      <path d="M3 7.8V3m0 0h4.8M3 3l6 6" />
-    </svg>
-  );
+
+const ResponseBlock = ({ result, isPending }: ResponseBlockProps) => {
+  const [copied, setCopied] = React.useState(false);
+  const text = result ? JSON.stringify(result.data, null, 2) : "";
+
+  const copy = async () => {
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard unavailable (permissions); leave the text selectable.
+    }
+  };
+
   return (
-    <>
-      {!isExpanded && (
-        <motion.div
-          layoutId="responseBlock"
-          transition={{
-            ease: "easeInOut",
-            duration: 0.35,
-          }}
-          className="w-full md:w-[30rem] light-shadow rounded-xl"
+    <section className="flex min-h-0 flex-col border border-neutral-900 bg-white">
+      <header className="flex items-center justify-between border-b border-neutral-900 px-4 py-3">
+        <h2 className="text-xs font-bold uppercase tracking-widest">Output</h2>
+        <button
+          type="button"
+          onClick={copy}
+          disabled={!text}
+          className="border border-neutral-900 bg-white px-3 py-1 text-xs font-medium hover:bg-neutral-900 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-neutral-900"
         >
-          {data && data.length > 0 && (
-            <motion.div
-              layoutId="controlsbox"
-              className="header w-full  flex items-center justify-end p-4"
-            >
-              <motion.div
-                layoutId="controls"
-                transition={{
-                  ease: "easeInOut",
-                  duration: 0.35,
-                }}
-                className="controls flex gap-4"
-              >
-                <CopyToClipBoard text={formattedJson} />
-                <IconExpand />
-              </motion.div>
-            </motion.div>
-          )}
-          <div className="px-4 pb-4 mt-2">
-            {data ? (
-              <textarea
-                value={formattedJson}
-                readOnly
-                spellCheck={false}
-                name=""
-                className="flex-grow  selection:bg-[#CCFBF1] scrollable-textbox outline-none text-[13px] font-[400] border-none focus:outline-none resize-none min-h-[30rem] w-full"
-                id=""
-              ></textarea>
-            ) : (
-              <Empty />
-            )}
+          {copied ? "Copied" : "Copy JSON"}
+        </button>
+      </header>
+
+      <div className="min-h-[24rem] flex-1 lg:min-h-0">
+        {text ? (
+          <pre className="max-h-[38rem] overflow-auto whitespace-pre p-4 text-xs leading-relaxed lg:max-h-none lg:h-full">
+            {text}
+          </pre>
+        ) : (
+          <div className="flex h-full min-h-[24rem] items-center justify-center p-8">
+            <p className="max-w-[16rem] text-center text-xs leading-relaxed text-neutral-500">
+              {isPending
+                ? "Generating…"
+                : "Nothing here yet. Write an interface and press Generate."}
+            </p>
           </div>
-        </motion.div>
+        )}
+      </div>
+
+      {result && (
+        <footer className="border-t border-neutral-900 px-4 py-2 text-[11px] text-neutral-500">
+          root: {result.rootName ?? "—"} · language: {result.language ?? "—"} ·
+          seed: {result.seed ?? "—"}
+        </footer>
       )}
-      <ExpandedResponseBlock
-        setIsExpanded={setIsExpanded}
-        formattedJson={formattedJson}
-        isExpanded={isExpanded}
-      />
-    </>
+    </section>
   );
 };
 
 export default ResponseBlock;
-
-interface ExpandedProps {
-  formattedJson: any;
-  isExpanded: boolean;
-  setIsExpanded: React.Dispatch<React.SetStateAction<boolean>>;
-}
-const ExpandedResponseBlock = ({
-  formattedJson,
-  isExpanded,
-  setIsExpanded,
-}: ExpandedProps) => {
-  const IconMinimize = () => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="cursor-pointer"
-      onClick={() => setIsExpanded(false)}
-    >
-      <polyline points="4 14 10 14 10 20" />
-      <polyline points="20 10 14 10 14 4" />
-      <line x1="14" x2="21" y1="10" y2="3" />
-      <line x1="3" x2="10" y1="21" y2="14" />
-    </svg>
-  );
-  return (
-    <AnimatePresence>
-      {isExpanded && (
-        <motion.div
-          animate={{
-            backgroundColor: "#333333",
-          }}
-          exit={{
-            transition: {
-              ease: "easeInOut",
-              duration: 2,
-            },
-            backgroundColor: "transparent",
-          }}
-          transition={{
-            ease: "easeInOut",
-          }}
-          className="min-h-screen px-4 absolute flex items-center justify-center w-full top-0"
-        >
-          <motion.div
-            transition={{
-              ease: "easeInOut",
-              duration: 0.35,
-            }}
-            layoutId="responseBlock"
-            className="w-full lg:w-[70rem] bg-white z-[50]  light-shadow rounded-xl"
-          >
-            <motion.div
-              layoutId="controlsbox"
-              className="header flex items-center justify-end p-4"
-            >
-              <motion.div
-                layoutId="controls"
-                transition={{
-                  ease: "easeInOut",
-                  duration: 0.35,
-                }}
-                className="controls flex gap-4"
-              >
-                <CopyToClipBoard text={formattedJson} />
-                <IconMinimize />
-              </motion.div>
-            </motion.div>
-            <div className="px-4 pb-4 mt-2">
-              <textarea
-                value={formattedJson}
-                readOnly
-                spellCheck={false}
-                name=""
-                className="flex-grow selection:bg-[#CCFBF1] scrollable-textbox outline-none text-[13px] font-[500] border-none focus:outline-none resize-none min-h-[30rem] lg:min-h-[35rem] w-full"
-                id=""
-              ></textarea>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
