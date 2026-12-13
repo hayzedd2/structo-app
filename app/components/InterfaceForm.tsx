@@ -82,8 +82,8 @@ function randomSeed(): number {
 }
 
 const inputClass =
-  "w-full border border-neutral-300 bg-white px-2 py-2 text-sm outline-none placeholder:text-neutral-400 focus:border-neutral-900";
-const labelClass = "block text-[11px] font-bold uppercase tracking-widest text-neutral-500";
+  "flex h-10 w-full rounded-none border border-neutral-300 bg-white px-3 py-2 text-sm outline-none placeholder:text-neutral-400 focus:border-neutral-900";
+const labelClass = "block text-xs font-bold uppercase tracking-widest text-neutral-500";
 const errorClass = "mt-1 text-xs text-red-700";
 
 const InterfaceForm = () => {
@@ -146,27 +146,27 @@ const InterfaceForm = () => {
   };
 
   return (
-    <div className="mx-auto min-h-screen max-w-6xl px-4">
-      <header className="flex items-end justify-between border-b-2 border-neutral-900 py-5">
+    <div className="mx-auto min-h-screen max-w-full px-4 sm:px-6 lg:px-8">
+      <header className="flex flex-col sm:flex-row items-end justify-between border-b-2 border-neutral-900 py-4">
         <div>
-          <h1 className="text-xl font-bold uppercase tracking-widest">Structo</h1>
-          <p className="mt-1 text-xs text-neutral-500">
+          <h1 className="text-xl sm:text-2xl font-bold uppercase tracking-widest">Structo</h1>
+          <p className="mt-1 text-xs sm:mt-2 text-neutral-500">
             Mock data from a TypeScript interface or a Go struct.
           </p>
         </div>
-        <p className="hidden text-[11px] uppercase tracking-widest text-neutral-400 sm:block">
+        <p className="hidden sm:block text-xs uppercase tracking-widest text-neutral-400">
           JSON generator
         </p>
       </header>
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="grid items-start gap-4 py-6 lg:grid-cols-2"
+        className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-6"
       >
         {/* Input panel */}
         <section className="border border-neutral-900 bg-white">
-          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-900 px-4 py-3">
-            <h2 className="text-xs font-bold uppercase tracking-widest">Input</h2>
+          <header className="flex flex-wrap items-center justify-between gap-3 sm:gap-6 border-b border-neutral-900 px-4 py-3">
+            <h2 className="text-xs sm:text-sm font-bold uppercase tracking-widest">Input</h2>
             <div className="flex items-center gap-2">
               <div className="flex border border-neutral-900" role="tablist" aria-label="Language">
                 {LANGUAGES.map((lang) => {
@@ -194,14 +194,14 @@ const InterfaceForm = () => {
               <button
                 type="button"
                 onClick={insertExample}
-                className="border border-neutral-300 px-3 py-1 text-xs font-medium hover:border-neutral-900"
+                className="border border-neutral-300 px-3 text-xs font-medium hover:border-neutral-900"
               >
                 Example
               </button>
             </div>
           </header>
 
-          <div className="space-y-4 p-4">
+          <div className="space-y-4 p-4 sm:p-6">
             <div>
               <textarea
                 {...register("interface")}
@@ -212,7 +212,7 @@ const InterfaceForm = () => {
                 }
                 spellCheck={false}
                 aria-label="Interface or struct source"
-                className="h-64 w-full resize-y border border-neutral-300 bg-white p-3 font-mono text-sm leading-relaxed outline-none placeholder:text-neutral-400 focus:border-neutral-900"
+                className="w-full resize-y border border-neutral-300 bg-white p-3 text-sm leading-relaxed outline-none placeholder:text-neutral-400 focus:border-neutral-900 sm:text-sm"
               />
               {errors.interface?.message && (
                 <p className={errorClass}>{errors.interface.message}</p>
@@ -223,12 +223,12 @@ const InterfaceForm = () => {
             </div>
 
             {/* Settings */}
-            <fieldset className="border-t border-neutral-200 pt-4">
-              <legend className="pr-2 text-[11px] font-bold uppercase tracking-widest text-neutral-500">
+            <fieldset className="border-t border-neutral-200 pt-4 sm:pt-6">
+              <legend className="pr-2 text-xs font-bold uppercase tracking-widest text-neutral-500">
                 Settings
               </legend>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                 <div>
                   <label htmlFor="count" className={labelClass}>
                     Count
@@ -264,7 +264,7 @@ const InterfaceForm = () => {
                       onClick={() =>
                         setValue("seed", randomSeed(), { shouldDirty: true })
                       }
-                      className="shrink-0 border border-neutral-300 px-3 text-xs font-medium hover:border-neutral-900 hover:bg-neutral-900 hover:text-white"
+                      className="shrink-0 border border-neutral-300 px-2 text-xs font-medium hover:border-neutral-900 hover:bg-neutral-900 hover:text-white"
                     >
                       Random
                     </button>
@@ -276,7 +276,7 @@ const InterfaceForm = () => {
 
                 <div>
                   <span className={labelClass}>Array length</span>
-                  <div className="mt-1 grid grid-cols-2 gap-2">
+                  <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4">
                     <input
                       type="number"
                       min={0}
@@ -294,7 +294,7 @@ const InterfaceForm = () => {
                       className={inputClass}
                     />
                   </div>
-                  <p className="mt-1 text-[11px] text-neutral-400">min — max items</p>
+                  <p className="mt-1 text-xs text-neutral-400">min — max items</p>
                   {errors.arrayLength?.message && (
                     <p className={errorClass}>{errors.arrayLength.message}</p>
                   )}
@@ -323,9 +323,9 @@ const InterfaceForm = () => {
                       max={1}
                       step={0.05}
                       {...register("nullProbability", { valueAsNumber: true })}
-                      className="mt-2 w-full"
+                      className="mt-2 flex-1"
                     />
-                    <p className="mt-1 text-[11px] text-neutral-400">
+                    <p className="mt-1 text-xs text-neutral-400">
                       Nullable fields (T | null)
                     </p>
                   </div>
@@ -346,9 +346,9 @@ const InterfaceForm = () => {
                       max={1}
                       step={0.05}
                       {...register("omitProbability", { valueAsNumber: true })}
-                      className="mt-2 w-full"
+                      className="mt-2 flex-1"
                     />
-                    <p className="mt-1 text-[11px] text-neutral-400">
+                    <p className="mt-1 text-xs text-neutral-400">
                       Optional fields (age?)
                     </p>
                   </div>
@@ -365,18 +365,18 @@ const InterfaceForm = () => {
             <button
               type="submit"
               disabled={isPending}
-              className="w-full bg-neutral-900 py-3 text-sm font-bold uppercase tracking-widest text-white hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full sm:w-auto bg-neutral-900 py-3 sm:py-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-white hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isPending ? "Generating…" : "Generate data"}
             </button>
           </div>
         </section>
 
-        {/* Output panel (inside the form grid so both columns align) */}
+        {/* Output panel: full height next to input on wide screens, expands below on narrow */}
         <ResponseBlock result={data} isPending={isPending} />
       </form>
 
-      <footer className="border-t border-neutral-300 py-4 text-[11px] text-neutral-400">
+      <footer className="border-t border-neutral-300 py-4 sm:py-3 text-xs sm:text-[11px] text-neutral-400">
         Same seed + same settings = identical output.
       </footer>
     </div>
