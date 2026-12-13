@@ -32,9 +32,13 @@ const InterfaceForm = () => {
   const { mutate, data, isPending, error } = useMockData();
   const onSubmit = async (data: z.infer<typeof structSchema>) => {
     try {
-      const formattedCode = await formatCode(data.interface.toLowerCase(), "typescript");
-      data.interface = formattedCode;
-      mutate(data);
+      // Prettier only understands TypeScript here; Go source must reach the
+      // parser byte-for-byte or struct tags and exported names change.
+      const source =
+        data.language === "golang"
+          ? data.interface
+          : await formatCode(data.interface, "typescript");
+      mutate({ ...data, interface: source });
     } catch (err) {
       console.log(err);
     }

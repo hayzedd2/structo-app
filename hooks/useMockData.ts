@@ -2,6 +2,11 @@ import { useMutation } from "@tanstack/react-query";
 import { structSchema } from "@/schema";
 import { z } from "zod";
 
+type ErrorBody = {
+  error?: string;
+  message?: string;
+  fields?: Array<{ name: string; reason: string }>;
+};
 
 export const useMockData = () => {
   return useMutation({
@@ -14,8 +19,18 @@ export const useMockData = () => {
         body: JSON.stringify(values),
       });
       if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message);
+        let body: ErrorBody = {};
+        try {
+          body = (await response.json()) as ErrorBody;
+        } catch {
+          // Non-JSON error bodies fall back to the generic message.
+        }
+        const detail = body.fields
+          ?.map((field) => `${field.name}: ${field.reason}`)
+          .join(", ");
+        throw new Error(
+          body.error ?? body.message ?? detail ?? "Something went wrong",
+        );
       }
       return response.json();
     },

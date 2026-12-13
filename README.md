@@ -1,4 +1,17 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Structo
+
+A Next.js app that generates realistic mock data from a TypeScript interface or
+Go struct.
+
+The generator core lives in `lib/structo` as a generated copy of the backend
+`v2/src` package. Do not edit it here — change the backend source and run:
+
+```bash
+cd ../structo/v2 && npm run sync:frontend
+```
+
+The UI calls `POST /api/send-mock`, which runs the generator in-process (Node
+runtime). No external API, CORS, or warm-up call is involved.
 
 ## Getting Started
 
