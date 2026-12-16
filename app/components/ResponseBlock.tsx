@@ -84,7 +84,7 @@ const ResponseBlock = ({ result, isPending }: ResponseBlockProps) => {
     <>
       <div className="min-h-[16rem] flex-1 sm:min-h-[20rem] lg:min-h-0">
         {text ? (
-          <pre className="max-h-[60vh] overflow-auto whitespace-pre p-4 text-xs leading-relaxed sm:max-h-[70vh] lg:max-h-none lg:h-full">
+          <pre className="max-h-[60vh] overflow-auto whitespace-pre p-4 font-mono text-[12px] leading-relaxed sm:max-h-[70vh] lg:h-full lg:max-h-none">
             {text}
           </pre>
         ) : (
@@ -135,7 +135,7 @@ const ResponseBlock = ({ result, isPending }: ResponseBlockProps) => {
 
   if (!expanded) {
     return (
-      <section className="flex min-h-0 flex-col border border-neutral-900 bg-white">
+      <section className="flex min-h-0 flex-col border border-neutral-900 bg-white lg:min-h-[30rem]">
         {header(false)}
         {body}
       </section>
@@ -145,7 +145,7 @@ const ResponseBlock = ({ result, isPending }: ResponseBlockProps) => {
   return (
     <>
       {/* Inline placeholder keeps layout stable while overlay is open */}
-      <section className="flex min-h-0 flex-col border border-neutral-900 bg-white" aria-hidden="true">
+      <section className="flex min-h-0 flex-col border border-neutral-900 bg-white lg:min-h-[30rem]" aria-hidden="true">
         {header(false)}
         {body}
       </section>
@@ -166,7 +166,7 @@ const ResponseBlock = ({ result, isPending }: ResponseBlockProps) => {
           <div className="flex min-h-0 flex-1 flex-col">
             <div className="min-h-0 flex-1 overflow-auto">
               {text ? (
-                <pre className="h-full overflow-auto whitespace-pre p-4 text-xs leading-relaxed sm:p-6 sm:text-sm">
+                <pre className="h-full overflow-auto whitespace-pre p-4 font-mono text-[12px] leading-relaxed sm:p-6 sm:text-[13px]">
                   {text}
                 </pre>
               ) : (
