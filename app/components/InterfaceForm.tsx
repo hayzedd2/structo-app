@@ -170,7 +170,7 @@ const InterfaceForm = () => {
         className="grid grid-cols-1 items-start gap-5 py-5 lg:grid-cols-2 lg:gap-6"
       >
         {/* Input panel: sticks while the generated output scrolls past it. */}
-        <section className="border border-neutral-900 bg-white lg:sticky lg:top-4 lg:flex lg:h-[calc(100vh-2rem)] lg:flex-col lg:overflow-hidden">
+        <section className="border border-neutral-900 bg-white lg:sticky lg:top-4 lg:flex lg:h-[calc(100vh-7.5rem)] lg:flex-col lg:overflow-hidden">
           <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-neutral-900 px-3 py-2.5 sm:px-4">
             <h2 className="text-[11px] font-bold uppercase tracking-widest sm:text-xs">
               Input
